@@ -1,0 +1,121 @@
+.search-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    /*gap: 8px;*/
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(236, 236, 236, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 0 15px;
+    transition: all 0.3s ease;
+}
+
+.search-box:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(68, 114, 239, 0.6);
+}
+
+.search-box:focus-within {
+    background: rgba(255, 255, 255, 1);
+    border-color: #4472ef;
+    box-shadow: 0 0 0 2px rgba(68, 114, 239, 0.3);
+}
+
+.search-box i {
+    color: #3974c9;
+    font-size: 30px;
+    margin-right: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #3974c9;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.search-box input::placeholder {
+    color: #3974c9;
+}
+
+.search-box input:focus::placeholder {
+    color: #94a3b8;
+}
+
+.btn-clear-search {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+}
+
+.btn-clear-search:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #1e293b;
+}
+
+.btn-clear-search:active {
+    transform: scale(0.95);
+}
+
+.search-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-stats small {
+    color: #94a3b8;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.search-stats small:empty {
+    display: none;
+}
+
+/* Efectos de búsqueda */
+.table-container tbody tr {
+    transition: all 0.3s ease;
+}
+
+.table-container tbody tr:hover {
+    background: rgba(68, 114, 239, 0.05);
+}
+
+.table-container tbody tr[style*="display: none"] {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+@media (max-width: 768px) {
+    .search-container {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .search-box {
+        padding: 0 12px;
+    }
+    
+    .search-box input {
+        font-size: 13px;
+    }
+    
+    .search-box input::placeholder {
+        font-size: 12px;
+    }
+}

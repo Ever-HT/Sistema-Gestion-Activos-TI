@@ -1,0 +1,21 @@
+/* =========================================
+   VARIABLES Y CONFIGURACIÓN
+   ========================================= */
+:root {
+    --tp-blue: #1e3a8a;      
+    --tp-blue-hover: #1e40af;
+   /* --tp-dark: #1f2937;  */ 
+    --tp-dark: #0d315e;   
+    --bg-light: #f9fafb;
+    --white: #ffffff;
+    --error-red: #ef4444;
+    --gray-border: #d1d5db;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Ghino', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

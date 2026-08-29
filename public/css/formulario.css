@@ -1,0 +1,52 @@
+/* Contenedor del input y el botón */
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center; 
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 45px; 
+
+}
+
+/* Estilo del botón del ojo */
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-80%); 
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.toggle-password:hover {
+    color: #002654; 
+}
+
+/* Tamaño del icono */
+.material-symbols-rounded {
+    display: block; 
+    font-size: 20px;
+    line-height: 1; 
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none !important;
+}
+
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+}

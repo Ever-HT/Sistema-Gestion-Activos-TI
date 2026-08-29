@@ -1,0 +1,115 @@
+/* ==========================================================================
+    DASHBOARD 
+   ========================================================================== */
+
+.analytics-container { 
+    padding: 15px; 
+    font-family: Arial, sans-serif; 
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas de Indicadores 
+   -------------------------------------------------------------------------- */
+.kpi-row { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px; 
+    margin-bottom: 20px; 
+}
+
+.kpi-box { 
+    background: #ffffff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 4px; 
+    padding: 20px; 
+    text-align: center; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.kpi-box .kpi-title { 
+    font-size: 14px; 
+    color: #333; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+}
+
+.kpi-box .kpi-value { 
+    font-size: 28px; 
+    color: #333; 
+    font-weight: bold; 
+}
+
+/* --------------------------------------------------------------------------
+   Contenedores de Gráficos 
+   -------------------------------------------------------------------------- */
+.charts-row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+    margin-bottom: 15px; 
+}
+
+.chart-card { 
+    background: #ffffff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 4px; 
+    padding: 15px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    min-height: 350px;
+}
+
+.chart-card-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.canvas-wrapper {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Responsividad en Móviles / Tablets
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-row {
+        grid-template-columns: 1fr;
+    }
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================================
+   ESTILOS UTILITARIOS Y COLORES DE ÍCONOS 
+   ========================================================================== */
+
+.icon-pie-chart {
+    color: #cbd5e1;
+}
+
+.icon-sync-check {
+    color: #4fd1c5;
+}
+
+.icon-date {
+    color: #8faaff;
+}
+
+/* ***************************************** */
+.charts-row-full { 
+    display: grid; 
+    grid-template-columns: 1fr; /* 1fr significa 1 sola columna */
+    gap: 15px; 
+    margin-bottom: 15px; 
+}

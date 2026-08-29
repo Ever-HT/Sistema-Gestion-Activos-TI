@@ -1,0 +1,117 @@
+.inventory-hero-container {
+    background: linear-gradient(135deg, #0d315e 0%, #0d315e 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    margin-top: -80px;
+    border-left: 5px solid #0d315e;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.hero-main-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-badge {
+    background: rgba(68, 114, 239, 0.2);
+    color: #8faaff;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero-info h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    max-width: 1200px;
+    margin-bottom: 15px;
+}
+
+.hero-guidelines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.hero-guidelines i {
+    color: #0d315e;
+}
+
+.hero-quick-stats {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.q-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 110px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.q-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.q-card.highlight {
+    background: rgba(68, 114, 239, 0.1);
+    border-color: rgba(68, 114, 239, 0.3);
+}
+
+.q-number {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.q-text {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .hero-main-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .hero-quick-stats {
+        justify-content: flex-start;
+        width: 100%;
+    }
+    
+    .hero-guidelines {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .hero-info h1 {
+        font-size: 1.5rem;
+    }
+}
