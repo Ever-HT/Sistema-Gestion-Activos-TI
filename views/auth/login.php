@@ -31,7 +31,7 @@
         </form>
 
         <a class="btn-evertech" href="index.php?page=demo-login" style="display:block; text-align:center; text-decoration:none; margin-top:14px;">Ver Demo (Acceso Directo)</a>
-        <p style="text-align:center; margin-top:8px;">Explora todos los módulos sin registro (modo solo lectura)</p>
+        <p style="text-align:center; margin-top:8px;">Explora todos los módulos sin registro</p>
 
         <?php if(isset($error)): ?>
             <p class="error-msg"><?php echo $error; ?></p>

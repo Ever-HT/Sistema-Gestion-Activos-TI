@@ -62,7 +62,7 @@ function tienePermiso($rolRequerido) {
 
         <?php if (($_SESSION['modo_demo'] ?? false) === true): ?>
             <div role="status" style="margin:12px 20px; padding:10px 14px; border-radius:8px; background:#fff4d6; color:#664d03;">
-                Modo Demo Activo (Solo Lectura) — Los cambios en la base de datos están deshabilitados
+                Bienvenido al Modo Demo. Navega por el sistema con permisos limitados.
                 <a href="index.php?page=logout" style="margin-left:10px; color:inherit; font-weight:600;">Salir</a>
             </div>
         <?php endif; ?>

@@ -110,8 +110,8 @@ class AssetController {
                 $this->SetFont('Arial', 'B', 9);
                 
                 $this->Cell(10, 8, 'Nro', 1, 0, 'C', true);
-                $this->Cell(35, 8, utf8_decode('Código / Serie'), 1, 0, 'C', true);
-                $this->Cell(55, 8, utf8_decode('Descripción del Activo'), 1, 0, 'C', true);
+                $this->Cell(35, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)'Código / Serie'), 1, 0, 'C', true);
+                $this->Cell(55, 8, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)'Descripción del Activo'), 1, 0, 'C', true);
                 $this->Cell(30, 8, 'Estado', 1, 0, 'C', true);
                 $this->Cell(30, 8, 'Fecha Adq.', 1, 0, 'C', true);
                 $this->Cell(30, 8, 'Valor (Bs.)', 1, 1, 'C', true);
@@ -150,9 +150,9 @@ class AssetController {
                 $estado = $a['EstadoActivo'] ?? 'N/A';
 
                 $pdf->Cell(10, 7, $nro++, 1, 0, 'C', $fill);
-                $pdf->Cell(35, 7, utf8_decode($serie), 1, 0, 'C', $fill);
-                $pdf->Cell(55, 7, utf8_decode($nombreCorto), 1, 0, 'L', $fill);
-                $pdf->Cell(30, 7, utf8_decode($estado), 1, 0, 'C', $fill);
+                $pdf->Cell(35, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$serie), 1, 0, 'C', $fill);
+                $pdf->Cell(55, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$nombreCorto), 1, 0, 'L', $fill);
+                $pdf->Cell(30, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$estado), 1, 0, 'C', $fill);
                 $pdf->Cell(30, 7, $fechaAdq, 1, 0, 'C', $fill);
                 $pdf->Cell(30, 7, number_format($precio, 2) . ' Bs.', 1, 1, 'R', $fill);
                 

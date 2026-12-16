@@ -1,5 +1,7 @@
 <?php
 ob_start();
+error_reporting(E_ALL & ~E_DEPRECATED);
+ini_set('display_errors', '0');
 session_start();
 date_default_timezone_set('America/La_Paz');
 require_once 'config/database.php';

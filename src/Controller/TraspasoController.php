@@ -208,12 +208,12 @@ class TraspasoController {
                 $estadoCorto      = strlen($estado) > 10 ? substr($estado, 0, 10) : $estado;
 
                 $pdf->Cell(8, 7, $nro++, 1, 0, 'C', $fill);
-                $pdf->Cell(45, 7, utf8_decode($activoCorto), 1, 0, 'L', $fill);
-                $pdf->Cell(30, 7, utf8_decode($origenCorto), 1, 0, 'C', $fill);
-                $pdf->Cell(30, 7, utf8_decode($destinoCorto), 1, 0, 'C', $fill); 
+                $pdf->Cell(45, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$activoCorto), 1, 0, 'L', $fill);
+                $pdf->Cell(30, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$origenCorto), 1, 0, 'C', $fill);
+                $pdf->Cell(30, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$destinoCorto), 1, 0, 'C', $fill); 
                 $pdf->Cell(20, 7, $fecha, 1, 0, 'C', $fill);
-                $pdf->Cell(35, 7, utf8_decode($responsableCorto), 1, 0, 'L', $fill); 
-                $pdf->Cell(22, 7, utf8_decode($estadoCorto), 1, 1, 'C', $fill);
+                $pdf->Cell(35, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$responsableCorto), 1, 0, 'L', $fill); 
+                $pdf->Cell(22, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$estadoCorto), 1, 1, 'C', $fill);
                 
                 $fill = !$fill; // Efecto Cebra
             }

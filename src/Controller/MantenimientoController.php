@@ -188,10 +188,10 @@ class MantenimientoController {
                 $totalGastos += $costo;
 
                 $pdf->Cell(10, 7, $nro++, 1, 0, 'C');
-                $pdf->Cell(40, 7, utf8_decode($activo), 1, 0, 'L');
-                $pdf->Cell(40, 7, utf8_decode($tipo), 1, 0, 'L');
+                $pdf->Cell(40, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$activo), 1, 0, 'L');
+                $pdf->Cell(40, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$tipo), 1, 0, 'L');
                 $pdf->Cell(30, 7, $fecha, 1, 0, 'C');
-                $pdf->Cell(45, 7, utf8_decode($tecnico), 1, 0, 'L');
+                $pdf->Cell(45, 7, iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string)$tecnico), 1, 0, 'L');
                 $pdf->Cell(25, 7, number_format($costo, 2) . ' Bs.', 1, 1, 'R');
             }
 
