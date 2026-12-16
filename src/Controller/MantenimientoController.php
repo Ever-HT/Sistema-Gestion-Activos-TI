@@ -4,6 +4,13 @@ require_once 'src/Inventory/MantenimientoModel.php';
 class MantenimientoController {
     private $model;
 
+    private function bloquearEscrituraDemo(): void {
+        if (($_SESSION['modo_demo'] ?? false) === true) {
+            header('Location: index.php?page=maintenance&demo_error=1');
+            exit();
+        }
+    }
+
     public function __construct($db) {
         $this->model = new MantenimientoModel($db);
     }
@@ -21,6 +28,7 @@ class MantenimientoController {
     }
 
     public function guardar() {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $tipo = $_POST['TipoDeMantenimiento'] ?? 'INTERNO';
             $descripcionMantenimiento = $_POST['DescripcionMantenimeinto'] ?? 'PREVENTIVO';
@@ -49,6 +57,7 @@ class MantenimientoController {
     }
 
     public function actualizar() {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $tipo = $_POST['TipoDeMantenimiento'] ?? 'INTERNO';
             $descripcionMantenimiento = $_POST['DescripcionMantenimeinto'] ?? 'PREVENTIVO';
@@ -78,6 +87,7 @@ class MantenimientoController {
     }
 
     public function eliminar($id) {
+        $this->bloquearEscrituraDemo();
         if (!empty($id) && is_numeric($id)) {
             if ($this->model->eliminar($id)) {
                 header("Location: index.php?page=maintenance&status=deleted");

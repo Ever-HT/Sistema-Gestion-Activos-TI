@@ -3,6 +3,13 @@
 class TraspasoController {
     private $model;
 
+    private function bloquearEscrituraDemo(): void {
+        if (($_SESSION['modo_demo'] ?? false) === true) {
+            header('Location: index.php?page=transfers&demo_error=1');
+            exit();
+        }
+    }
+
     public function __construct(PDO $pdo) {
         $this->model = new TraspasoModel($pdo);
     }
@@ -12,6 +19,7 @@ class TraspasoController {
     }
 
     public function guardar(): void {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             $datos = [
@@ -45,6 +53,7 @@ class TraspasoController {
     }
 
     public function actualizar(): void {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $datos = [
@@ -79,6 +88,7 @@ class TraspasoController {
     }
 
     public function eliminar($id): void {
+        $this->bloquearEscrituraDemo();
         // Validación estricta del ID
         $idSeguro = filter_var($id, FILTER_VALIDATE_INT);
 

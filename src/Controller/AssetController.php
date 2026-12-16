@@ -3,6 +3,13 @@
 class AssetController {
     private $model;
 
+    private function bloquearEscrituraDemo(): void {
+        if (($_SESSION['modo_demo'] ?? false) === true) {
+            header('Location: index.php?page=assets&demo_error=1');
+            exit();
+        }
+    }
+
     public function __construct($pdo) {
         $this->model = new AssetModel($pdo);
     }
@@ -12,6 +19,7 @@ class AssetController {
     }
     
     public function guardar() {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             
             $idActivo = !empty($_POST['id_activo']) ? trim($_POST['id_activo']) : null;
@@ -53,6 +61,7 @@ class AssetController {
     }
       
     public function eliminar($id) {
+        $this->bloquearEscrituraDemo();
         if ($this->model->eliminar($id)) {
             header("Location: index.php?page=assets&status=deleted");
         } else {

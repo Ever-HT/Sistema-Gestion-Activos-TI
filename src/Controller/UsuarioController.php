@@ -4,6 +4,13 @@ require_once 'src/Inventory/UsuarioModel.php';
 class UsuarioController {
     private $model;
 
+    private function bloquearEscrituraDemo(): void {
+        if (($_SESSION['modo_demo'] ?? false) === true) {
+            header('Location: index.php?page=users&demo_error=1');
+            exit();
+        }
+    }
+
     public function __construct($db) {
         $this->model = new UsuarioModel($db);
     }
@@ -19,6 +26,7 @@ class UsuarioController {
     }
     
     public function guardar() {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $nombre     = $_POST['nombre'] ?? '';
             $correo     = $_POST['correo'] ?? '';
@@ -47,6 +55,7 @@ class UsuarioController {
     }
     
     public function eliminar($id) {
+        $this->bloquearEscrituraDemo();
         if ($this->model->eliminar($id)) {
             header("Location: index.php?page=users&status=deleted");
         } else {

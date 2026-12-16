@@ -2,6 +2,13 @@
 class UbicacionController {
     private $model;
 
+    private function bloquearEscrituraDemo(): void {
+        if (($_SESSION['modo_demo'] ?? false) === true) {
+            header('Location: index.php?page=locations&demo_error=1');
+            exit();
+        }
+    }
+
     public function __construct($pdo) {
         $this->model = new UbicacionModel($pdo);
     }
@@ -11,6 +18,7 @@ class UbicacionController {
     }
 
     public function guardar() {
+        $this->bloquearEscrituraDemo();
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $nombre = $_POST['nombre'] ?? '';
             $descripcion = $_POST['descripcion'] ?? '';
@@ -36,6 +44,7 @@ class UbicacionController {
     }
 
     public function eliminar($CodUbicacion) {
+        $this->bloquearEscrituraDemo();
         if ($this->model->eliminar($CodUbicacion)) {
             header("Location: index.php?page=locations&status=deleted");
         } else {

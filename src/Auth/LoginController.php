@@ -13,9 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $user = $stmt->fetch();
     
         if ($user && password_verify($password_input, $user['Contrasenia'])) { 
-            
+                unset($_SESSION['modo_demo']);
                 $_SESSION['user'] = $user['NombreUsuario']; 
                 $_SESSION['NombreUsuario'] = $user['NombreUsuario'];
+                $_SESSION['CodUsuario'] = $user['CodUsuario'];
                 $_SESSION['CorreoElectronico'] = $user['CorreoElectronico'];
                 $_SESSION['CodRol'] = $user['CodRol'] ?? 2;
                 $_SESSION['NombreRol'] = $user['NombreRol'] ?? 'Usuario';
@@ -30,4 +31,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         
     }
+}
+
+function iniciarSesionDemo($pdo) {
+    $stmt = $pdo->prepare('SELECT * FROM usuario WHERE CodUsuario = :id AND Estado = 1 LIMIT 1');
+    $stmt->execute(['id' => 1]);
+    $user = $stmt->fetch();
+
+    if (!$user) {
+        header('Location: index.php?page=login&demo_error=usuario');
+        exit();
+    }
+
+    session_regenerate_id(true);
+    $_SESSION['user'] = $user['NombreUsuario'];
+    $_SESSION['NombreUsuario'] = $user['NombreUsuario'];
+    $_SESSION['CodUsuario'] = $user['CodUsuario'];
+    $_SESSION['CorreoElectronico'] = $user['CorreoElectronico'];
+    $_SESSION['CodRol'] = $user['CodRol'] ?? 2;
+    $_SESSION['NombreRol'] = $user['NombreRol'] ?? 'Usuario';
+    $_SESSION['modo_demo'] = true;
 }

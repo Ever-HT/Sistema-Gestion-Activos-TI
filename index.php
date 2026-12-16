@@ -7,7 +7,7 @@ require_once 'config/database.php';
 $page = isset($_GET['page']) ? $_GET['page'] : 'login';
 
 // Protección de rutas
-if ($page !== 'login' && !isset($_SESSION['NombreUsuario'])) {
+if (!in_array($page, ['login', 'demo-login'], true) && !isset($_SESSION['NombreUsuario'])) {
     header('Location: index.php?page=login');
     exit();
 }
@@ -18,6 +18,12 @@ switch ($page) {
         require_once 'src/Auth/LoginController.php';
         require_once 'views/auth/login.php';
         break;
+
+    case 'demo-login':
+        require_once 'src/Auth/LoginController.php';
+        iniciarSesionDemo($pdo);
+        header('Location: index.php?page=dashboard');
+        exit();
 
     case 'dashboard':
         // El dashboard la vista principal
@@ -73,6 +79,20 @@ switch ($page) {
         
         require_once 'views/dashboard/main.php'; 
         break;    
+
+    case 'locations':
+        require_once 'src/Inventory/UbicacionModel.php';
+        require_once 'src/Controller/UbicacionController.php';
+        $controller = new UbicacionController($pdo);
+        $action = $_GET['action'] ?? '';
+        if ($action === 'save') {
+            $controller->guardar();
+        } elseif ($action === 'delete' && isset($_GET['id'])) {
+            $controller->eliminar($_GET['id']);
+        }
+        $listaUbicaciones = $controller->index();
+        require_once 'views/dashboard/main.php';
+        break;
 
     case 'transfers':
         require_once 'src/Inventory/TraspasoModel.php'; 
@@ -155,4 +175,4 @@ switch ($page) {
         break;
   
 }
-?>    
+?>

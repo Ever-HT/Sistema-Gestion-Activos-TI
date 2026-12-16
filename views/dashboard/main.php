@@ -59,6 +59,18 @@ function tienePermiso($rolRequerido) {
         <header class="top-nav">
             <button class="menu-toggle" id="menu-toggle"><span class="material-symbols-rounded">menu</span></button>
         </header>
+
+        <?php if (($_SESSION['modo_demo'] ?? false) === true): ?>
+            <div role="status" style="margin:12px 20px; padding:10px 14px; border-radius:8px; background:#fff4d6; color:#664d03;">
+                Modo Demo Activo (Solo Lectura) — Los cambios en la base de datos están deshabilitados
+                <a href="index.php?page=logout" style="margin-left:10px; color:inherit; font-weight:600;">Salir</a>
+            </div>
+        <?php endif; ?>
+        <?php if (isset($_GET['demo_error'])): ?>
+            <div role="alert" style="margin:12px 20px; padding:10px 14px; border-radius:8px; background:#fde2e2; color:#842029;">
+                Acción no permitida: estás navegando en Modo Demo de solo lectura
+            </div>
+        <?php endif; ?>
         
         <div class="content-wrapper">
             <?php 
