@@ -23,7 +23,7 @@ try {
 }*/
 // Reglas HTTP defensivas globales
 header("X-Frame-Options: SAMEORIGIN");
-header("Content-Security-Policy: default-src 'self';");
+//header("Content-Security-Policy: default-src 'self';");
 header_remove("X-Powered-By");
 
 $host = getenv('DB_HOST') ?: "localhost";
