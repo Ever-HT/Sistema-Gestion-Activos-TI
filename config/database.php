@@ -41,5 +41,3 @@ try {
     // Mostrar un mensaje seguro que no exponga la infraestructura
     die("Error interno de conexión. Por favor, intente nuevamente más tarde.");
 }
-?>
-
