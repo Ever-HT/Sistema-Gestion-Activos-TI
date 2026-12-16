@@ -112,7 +112,7 @@ $esUser = tienePermiso(2);
         <?php endforeach; ?>
     <?php else: ?>
         <tr>
-            <td colspan="9" style="text-align:center;">No hay activos registrados en Tecnopreco.</td>
+            <td colspan="9" style="text-align:center;">No hay activos registrados en Empresa X.</td>
         </tr>
     <?php endif; ?>
 </tbody>

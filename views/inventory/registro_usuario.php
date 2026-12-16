@@ -15,7 +15,7 @@ if (!isset($esUser)) {
             <div class="hero-badge">Módulo de Administración</div>
             <h1><i class="fa-solid fa-users-gear"></i> Gestión de Personal</h1>
             <p>
-                Bienvenido al módulo de <strong>Tecnopreco</strong>. Aquí puedes administrar todos los usuarios 
+                Bienvenido al módulo de <strong>Empresa X</strong>. Aquí puedes administrar todos los usuarios 
                 del sistema, gestionar accesos y permisos. Utiliza el buscador para localizar usuarios por 
                 <strong>nombre</strong> o <strong>correo electrónico</strong>.
             </p>
@@ -111,7 +111,7 @@ if (!isset($esUser)) {
             <?php endforeach; ?>
         <?php else: ?>
             <tr>
-                <td colspan="9" style="text-align:center;">No hay personal registrado en Tecnopreco.</td>
+                <td colspan="9" style="text-align:center;">No hay personal registrado en Empresa X.</td>
             </tr>
         <?php endif; ?>
         </tbody>

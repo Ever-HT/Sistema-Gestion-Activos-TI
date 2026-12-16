@@ -103,7 +103,7 @@ class UsuarioController {
                 $this->SetY(-15);
                 $this->SetFont('Arial', 'I', 8);
                 $this->SetTextColor(128, 128, 128); 
-                $this->Cell(0, 10, 'Tecnopreco ' . date('Y'), 0, 0, 'L');
+                $this->Cell(0, 10, 'Empresa X ' . date('Y'), 0, 0, 'L');
                 $this->Cell(0, 10, 'Pagina ' . $this->PageNo() . '/{nb}', 0, 0, 'R');
             }
         };

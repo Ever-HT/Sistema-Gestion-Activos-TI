@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Tecnopreco | Login</title>
+    <title>Empresa X | Login</title>
     <!--<link rel="icon" type="image/png" href="public/img/IconoTorre.png">-->
     <link rel="stylesheet" href="public/css/variables.css">
     <link rel="stylesheet" href="public/css/login.css">

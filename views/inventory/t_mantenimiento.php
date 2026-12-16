@@ -9,7 +9,7 @@ $esUser = tienePermiso(2);
             <div class="hero-badge">Módulo de Gestión</div>
             <h1><i class="fa-solid fa-wrench"></i> Mantenimiento de Activos</h1>
             <p>
-                Bienvenido al módulo de <strong>Tecnopreco</strong>. Administra reparaciones y seguimientos técnicos de los activos fijos.
+                Bienvenido al módulo de <strong>Empresa X</strong>. Administra reparaciones y seguimientos técnicos de los activos fijos.
             </p>
             <div class="hero-guidelines">
                 <span><i class="fa-solid fa-tools"></i> <strong>Registro:</strong> Documenta cada intervención.</span>
@@ -103,7 +103,7 @@ $esUser = tienePermiso(2);
             </tr>
             <?php endforeach; ?>
         <?php else: ?>
-            <tr><td colspan="10" style="text-align:center;">Sin registros en Tecnopreco.</td></tr>
+            <tr><td colspan="10" style="text-align:center;">Sin registros en Empresa X.</td></tr>
         <?php endif; ?>
         </tbody>
     </table>

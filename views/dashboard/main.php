@@ -11,7 +11,7 @@ function tienePermiso($rolRequerido) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tecnopreco</title>
+    <title>Empresa X</title>
 
     <!--<link rel="icon" type="image/png" href="public/img/IconoTorre.png">-->
     <link rel="icon" type="image/png" href="">
@@ -52,7 +52,7 @@ function tienePermiso($rolRequerido) {
                 <a href="index.php?page=logout" class="btn-logout-icon"><i class="fa-solid fa-power-off"></i> <span>Cerrar Sesión</span></a>
             </div>
         </nav>
-        <div class="sidebar-footer"><p>Visita nuestras oficinas de <b>Tecnopreco</b></p></div>
+        <div class="sidebar-footer"><p>Visita nuestras oficinas de <b>Empresa X</b></p></div>
     </aside>
 
     <section class="main-content">
@@ -155,7 +155,7 @@ function tienePermiso($rolRequerido) {
                                         ¡Bienvenido al sistema, <?= htmlspecialchars($nombreUsuario) ?>!
                                     </h1>
                                     <p>
-                                        Este es el Panel de Control Analítico. Desde aquí puedes ver el estado general del activo, revisar valoraciones económicas y monitorear todos los movimientos de Tecnopreco.
+                                        Este es el Panel de Control Analítico. Desde aquí puedes ver el estado general del activo, revisar valoraciones económicas y monitorear todos los movimientos de Empresa X.
                                     </p>
                                     <div class="hero-guidelines">
                                         <span><i class="fa-solid fa-circle-check icon-sync-check"></i> Sistema Sincronizado</span>
